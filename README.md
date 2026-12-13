@@ -12,6 +12,7 @@ A lightweight Python package and FastAPI service for evaluating structured LLM o
 - [Getting started](#getting-started)
 - [Run the API](#run-the-api)
 - [API endpoints](#api-endpoints)
+- [API screenshots](#api-screenshots)
 - [Run quality checks](#run-quality-checks)
 - [Docker](#docker)
 - [Project layout](#project-layout)
@@ -79,6 +80,22 @@ Stop the server with `Ctrl+C`.
 | `POST` | `/agreement/kappa` | Calculate Cohen's kappa for two annotator label streams |
 
 For request and response schemas, open the Swagger UI at `/docs` while the API is running.
+
+## API screenshots
+
+The following screenshots show the interactive FastAPI documentation and the main evaluation request and schema views.
+
+### API overview
+
+![FastAPI overview](screenshots/api-overview.png)
+
+### Evaluate endpoint
+
+![Evaluate endpoint request and response](screenshots/evaluate-endpoint.png)
+
+### API schemas
+
+![API data schemas](screenshots/api-schemas.png)
 
 ## Run quality checks
 
