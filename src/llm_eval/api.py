@@ -4,7 +4,13 @@ from fastapi import FastAPI, HTTPException
 
 from llm_eval.exceptions import EvaluationError
 from llm_eval.metrics import cohens_kappa
-from llm_eval.models import AnnotatorPair, EvalResult, EvaluateRequest, PairwiseOutcome, PairwiseRequest
+from llm_eval.models import (
+    AnnotatorPair,
+    EvalResult,
+    EvaluateRequest,
+    PairwiseOutcome,
+    PairwiseRequest,
+)
 from llm_eval.scorer import RubricScorer
 
 app = FastAPI(
