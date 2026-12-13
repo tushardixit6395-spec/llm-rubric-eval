@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-rubric-eval"
+version = "0.1.0"
+description = "Weighted rubric scoring, pairwise comparison, and QA metrics for LLM evaluation."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["fastapi>=0.115.0", "pydantic>=2.9.0", "uvicorn>=0.32.0"]
+
+[project.optional-dependencies]
+dev = ["httpx>=0.27.0", "mypy>=1.11.0", "pytest>=8.3.0", "pytest-cov>=5.0.0", "ruff>=0.7.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --cov=llm_eval --cov-report=term-missing"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
