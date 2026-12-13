@@ -7,7 +7,10 @@ from llm_eval.models import CriterionScore, ModelResponseEval, Rubric, RubricCri
 from llm_eval.scorer import RubricScorer
 
 
-def test_evaluate_passing_submission(coding_rubric: Rubric, strong_submission: ModelResponseEval) -> None:
+def test_evaluate_passing_submission(
+    coding_rubric: Rubric,
+    strong_submission: ModelResponseEval,
+) -> None:
     result = RubricScorer(coding_rubric).evaluate(strong_submission)
     assert result.passed is True
     assert result.fatal_triggered is False
