@@ -1,30 +1,88 @@
-# llm-rubric-eval
+# LLM Rubric Eval
 
-A lightweight Python package and FastAPI service for structured LLM output evaluation. It provides weighted rubric scoring, pairwise response comparison, basic output validators, and inter-annotator agreement metrics.
+[![CI](https://github.com/tushardixit6395-spec/llm-rubric-eval/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/tushardixit6395-spec/llm-rubric-eval/actions/workflows/ci.yml)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)](https://www.python.org/)
+
+A lightweight Python package and FastAPI service for evaluating structured LLM outputs with configurable rubrics. It supports weighted scoring, pairwise response comparison, basic output validation, and inter-annotator agreement metrics.
+
+## Contents
+
+- [Features](#features)
+- [Requirements](#requirements)
+- [Getting started](#getting-started)
+- [Run the API](#run-the-api)
+- [API endpoints](#api-endpoints)
+- [Run quality checks](#run-quality-checks)
+- [Docker](#docker)
+- [Project layout](#project-layout)
+- [Scope and limitations](#scope-and-limitations)
 
 ## Features
 
-- Weighted multi-criterion scoring with configurable pass thresholds.
-- Fatal-criterion overrides for critical failures.
-- Pairwise response comparison with a configurable tie margin.
-- Cohen's kappa for two annotator label streams.
-- Batch summaries, Python syntax checks, JSON-key checks, and fenced-code extraction.
-- FastAPI endpoints with Pydantic request validation.
+- **Weighted rubric scoring:** score responses across multiple criteria with configurable pass thresholds.
+- **Fatal-criterion overrides:** allow critical criterion failures to override the overall result.
+- **Pairwise comparison:** compare two responses using a configurable tie margin.
+- **Inter-annotator agreement:** calculate Cohen's kappa for two annotator label streams.
+- **Output validation:** includes Python syntax checks, JSON-key checks, and fenced-code extraction.
+- **Batch metrics:** summarize evaluation results across a batch.
+- **REST API:** expose evaluation functions through FastAPI with Pydantic request validation.
 
 ## Requirements
 
 - Python 3.12 or newer
+- pip
 
-## Quickstart
+## Getting started
 
-```bash
-python -m venv .venv
-# Windows PowerShell: .venv\\Scripts\\Activate.ps1
-# macOS/Linux: source .venv/bin/activate
+### Windows (Command Prompt)
+
+From the project folder, run:
+
+```bat
+py -m venv .venv
+.venv\Scripts\activate.bat
+python -m pip install --upgrade pip
 python -m pip install -e ".[dev]"
 ```
 
-Run quality checks:
+### macOS / Linux
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
+```
+
+## Run the API
+
+Start the development server:
+
+```bash
+uvicorn llm_eval.api:app --reload
+```
+
+Then open:
+
+- Interactive Swagger UI: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+- ReDoc: [http://127.0.0.1:8000/redoc](http://127.0.0.1:8000/redoc)
+
+Stop the server with `Ctrl+C`.
+
+## API endpoints
+
+| Method | Endpoint | Purpose |
+|---|---|---|
+| `GET` | `/health` | Liveness check |
+| `POST` | `/evaluate` | Score one model response against a rubric |
+| `POST` | `/compare` | Compare two responses using the same rubric |
+| `POST` | `/agreement/kappa` | Calculate Cohen's kappa for two annotator label streams |
+
+For request and response schemas, open the Swagger UI at `/docs` while the API is running.
+
+## Run quality checks
+
+Run these commands from the project root with the development dependencies installed:
 
 ```bash
 ruff check src tests
@@ -32,33 +90,48 @@ mypy src tests
 pytest
 ```
 
-Start the API:
-
-```bash
-uvicorn llm_eval.api:app --reload
-```
-
-Interactive API documentation is available at http://127.0.0.1:8000/docs.
-
-## API endpoints
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | /health | Liveness check |
-| POST | /evaluate | Score one model response against a rubric |
-| POST | /compare | Compare two responses using the same rubric |
-| POST | /agreement/kappa | Calculate Cohen's kappa for two annotator label streams |
+The test configuration also reports code coverage.
 
 ## Docker
 
+Build the image:
+
 ```bash
 docker build -t llm-rubric-eval .
+```
+
+Run the container:
+
+```bash
 docker run --rm -p 8000:8000 llm-rubric-eval
+```
+
+The API will be available at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
+
+## Project layout
+
+```text
+.
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── src/
+│   └── llm_eval/
+│       ├── api.py
+│       ├── exceptions.py
+│       ├── metrics.py
+│       ├── models.py
+│       ├── scorer.py
+│       └── validators.py
+├── tests/
+├── Dockerfile
+├── pyproject.toml
+└── README.md
 ```
 
 ## Scope and limitations
 
-This project evaluates scores and annotations supplied in API requests; it does not call an LLM provider or independently verify the truth of model responses. Evaluation quality depends on the rubric and the evidence supplied by annotators. The included validators check syntax and basic JSON structure only.
+This project evaluates scores and annotations supplied in API requests. It does **not** call an LLM provider or independently verify the truth of model responses. Evaluation quality depends on the rubric and the evidence supplied by annotators. The included validators check syntax and basic JSON structure only.
 
 ## License
 
